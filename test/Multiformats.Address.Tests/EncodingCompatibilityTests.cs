@@ -66,6 +66,7 @@ public class EncodingCompatibilityTests
             "/https/dns/www.google.com",
             "/ip4/127.0.0.1/udp/1234/webrtc",
             $"/ip4/127.0.0.1/udp/1234/webrtc-direct/certhash/{certhash}",
+            $"/ip4/127.0.0.1/udp/1234/quic-v1/webtransport/certhash/{certhash}/certhash/{certhash}",
         };
 
         return vectors.Select(v => new object[] { v });
