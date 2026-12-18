@@ -119,7 +119,7 @@ public class MultiaddressTests
     [Fact]
     public void TestWebTransportWithCerthash()
     {
-        byte[] hash = Enumerable.Range(1, 34).Select(i => (byte)i).ToArray();
+        byte[] hash = [0x12, 0x20, .. Enumerable.Range(1, 32).Select(i => (byte)i)];
         string certhash = Multibase.Encode(MultibaseEncoding.Base64Url, hash);
         string addr = $"/quic-v1/webtransport/certhash/{certhash}";
 
