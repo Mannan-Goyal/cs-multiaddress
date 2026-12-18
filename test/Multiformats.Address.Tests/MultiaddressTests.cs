@@ -134,9 +134,9 @@ public class MultiaddressTests
     }
 
     [Theory]
-    [InlineData("/ip4/127.0.0.1/udp/1234", "047f0000011104d2")]
+    [InlineData("/ip4/127.0.0.1/udp/1234", "047f000001910204d2")]
     [InlineData("/ip4/127.0.0.1/tcp/4321", "047f0000010610e1")]
-    [InlineData("/ip4/127.0.0.1/udp/1234/ip4/127.0.0.1/tcp/4321", "047f0000011104d2047f0000010610e1")]
+    [InlineData("/ip4/127.0.0.1/udp/1234/ip4/127.0.0.1/tcp/4321", "047f000001910204d2047f0000010610e1")]
     public void TestStringToBytes(string s, string h)
     {
         var b1 = Hex.Decode(h);
@@ -146,9 +146,9 @@ public class MultiaddressTests
     }
 
     [Theory]
-    [InlineData("/ip4/127.0.0.1/udp/1234", "047f0000011104d2")]
+    [InlineData("/ip4/127.0.0.1/udp/1234", "047f000001910204d2")]
     [InlineData("/ip4/127.0.0.1/tcp/4321", "047f0000010610e1")]
-    [InlineData("/ip4/127.0.0.1/udp/1234/ip4/127.0.0.1/tcp/4321", "047f0000011104d2047f0000010610e1")]
+    [InlineData("/ip4/127.0.0.1/udp/1234/ip4/127.0.0.1/tcp/4321", "047f000001910204d2047f0000010610e1")]
     [InlineData("/onion/aaimaq4ygg2iegci:80", "bc030010c0439831b48218480050")]
     public void TestBytesToString(string s1, string h)
     {

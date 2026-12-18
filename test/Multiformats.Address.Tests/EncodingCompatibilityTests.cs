@@ -14,6 +14,7 @@ public class EncodingCompatibilityTests
 {
     private const string PeerId = "12D3KooW9tJMax94Lrqw7Y5Qw36viGQAS2gTEPQ5Wg1vTk7xPfQs";
     private const string LegacyPeerId = "QmcgpsyWgH8Y8ajJz1Cu72KnS5uo2Aa2LpzU7kinSupNKC";
+    private const string Certhash1 = "uEiABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIA";
 
     public static IEnumerable<object[]> Vectors()
     {
@@ -107,6 +108,24 @@ public class EncodingCompatibilityTests
         Assert.Equal(0, decoded.CompareTo(fromBytes));
     }
 
+    // Bytes from go-multiaddr v0.16.1.
+    [Theory]
+    [InlineData("/udp/0", "91020000")]
+    [InlineData("/udp/65535", "9102ffff")]
+    [InlineData("/ip4/127.0.0.1/udp/1234", "047f000001910204d2")]
+    [InlineData("/ip4/127.0.0.1/udp/1234/ip4/127.0.0.1/tcp/4321", "047f000001910204d2047f0000010610e1")]
+    [InlineData("/ip4/127.0.0.1/udp/4001/quic-v1", "047f00000191020fa1cd03")]
+    [InlineData($"/ip6/2001:db8::1/udp/4001/quic-v1/p2p/{PeerId}", "2920010db800000000000000000000000191020fa1cd03a503260024080112200102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20")]
+    [InlineData("/ip4/127.0.0.1/udp/1234/webrtc", "047f000001910204d29902")]
+    [InlineData($"/ip4/127.0.0.1/udp/1234/webrtc-direct/certhash/{Certhash1}", "047f000001910204d29802d2032212200102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20")]
+    public void Encoding_MatchesGoMultiaddr(string address, string hex)
+    {
+        byte[] bytes = Convert.FromHexString(hex);
+
+        Assert.Equal(bytes, Multiaddress.Decode(address).ToBytes());
+        Assert.Equal(address, Multiaddress.Decode(bytes).ToString());
+    }
+
     [Fact]
     public void CompareTo_MatchesLegacyForAllPairs()
     {
@@ -152,6 +171,15 @@ public class EncodingCompatibilityTests
         Multiaddress decoded = Multiaddress.Decode(bytes);
 
         Assert.Equal("/ip4/1.2.3.4", decoded.ToString());
+    }
+
+    [Fact]
+    public void Decode_ReadsLegacyUdpCode()
+    {
+        Multiaddress decoded = Multiaddress.Decode(Convert.FromHexString("047f0000011104d2"));
+
+        Assert.Equal("/ip4/127.0.0.1/udp/1234", decoded.ToString());
+        Assert.Equal(Convert.FromHexString("047f000001910204d2"), decoded.ToBytes());
     }
 
     [Fact]
