@@ -3,7 +3,7 @@ namespace Multiformats.Address.Protocols;
 public class UDP : PortNumber
 {
     public UDP()
-        : base("udp", 17)
+        : base("udp", 273)
     {
     }
 
