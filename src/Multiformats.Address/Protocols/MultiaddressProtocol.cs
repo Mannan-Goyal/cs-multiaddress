@@ -24,10 +24,11 @@ public abstract class MultiaddressProtocol : IEquatable<MultiaddressProtocol>
 
     public bool Equals(MultiaddressProtocol other)
     {
-        var eq = Name.Equals(other.Name) &&
+        var eq = other is not null &&
+               Name.Equals(other.Name) &&
                Code.Equals(other.Code) &&
                Size.Equals(other.Size) &&
-               Value.Equals(other.Value);
+               object.Equals(Value, other.Value);
 
         return eq;
     }
